@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery — SNEAKR</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="header">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">SNEAKR</div>
+      <div class="brand-sub">Sneaker Shop</div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <nav class="info-nav" aria-label="Pages">
+      <a class="nav-link" href="index.html">Shop</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+    </nav>
+  </div>
+</header>
+
+
+  <main class="main">
+    <section class="card-soft">
+      <h1 class="page-title">Style Gallery</h1>
+      <p class="lead">
+        Real-life sneaker looks — some of our clients wearing sneakers they bought from our store
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="slideshow card-soft">
+        <div id="slide" class="slide"></div>
+
+        <button class="slide-btn prev" id="prevBtn" type="button" aria-label="Previous">‹</button>
+        <button class="slide-btn next" id="nextBtn" type="button" aria-label="Next">›</button>
+
+        <div class="slide-bar">
+          <div class="dots" id="dots"></div>
+          <button class="btn btn-ghost" id="pauseBtn" type="button">Pause</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>© <span id="year"></span> SNEAKR</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+  <a href="index.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="gallery.html">Gallery</a>
+
+  <span style="opacity:.5;">|</span>
+
+<a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+
+<a class="social-icon" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+  <i class="fa-brands fa-tiktok"></i>
+</a>
+
+<a class="social-icon" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+  <i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a class="btn btn-primary" href="https://instagram.com" target="_blank" rel="noopener">
+  Follow us
+</a>
+
+</div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ✅ Put your "people wearing sneakers" images in /images and list them here:
+    const images = [
+      "images/look1.webp",
+      "images/look2.webp",
+      "images/look3.webp",
+      "images/look4.webp",
+      "images/look5.webp",
+      "images/look6.webp",
+      "images/look7.webp",
+      "images/look8.webp",
+      "images/look9.webp",
+      "images/look10.webp",
+    ];
+
+    const slideEl = document.getElementById("slide");
+    const dotsEl = document.getElementById("dots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+
+    let index = 0;
+    let isPaused = false;
+    let timer = null;
+
+    function renderDots() {
+      dotsEl.innerHTML = images.map((_, i) => `
+        <button class="dot ${i === index ? "active" : ""}" type="button" aria-label="Go to slide ${i + 1}" data-i="${i}"></button>
+      `).join("");
+    }
+
+    function show(i) {
+      index = (i + images.length) % images.length;
+      slideEl.style.backgroundImage = `url('${images[index]}')`;
+      renderDots();
+    }
+
+    function next() { show(index + 1); }
+    function prev() { show(index - 1); }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(() => {
+        if (!isPaused) next();
+      }, 5000); // ✅ change every 5 seconds
+    }
+
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    prevBtn.addEventListener("click", () => { prev(); startAuto(); });
+    nextBtn.addEventListener("click", () => { next(); startAuto(); });
+
+    dotsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".dot");
+      if (!btn) return;
+      show(Number(btn.dataset.i));
+      startAuto();
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      isPaused = !isPaused;
+      pauseBtn.textContent = isPaused ? "Play" : "Pause";
+    });
+
+    // Keyboard support
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { prev(); startAuto(); }
+      if (e.key === "ArrowRight") { next(); startAuto(); }
+      if (e.key === " ") { // space = pause/play
+        e.preventDefault();
+        isPaused = !isPaused;
+        pauseBtn.textContent = isPaused ? "Play" : "Pause";
+      }
+    });
+
+    // Init
+    show(0);
+    startAuto();
+  </script>
+</body>
+</html>

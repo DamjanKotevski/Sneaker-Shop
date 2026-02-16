@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us — SNEAKR</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">SNEAKR</div>
+      <div class="brand-sub">Sneaker Shop</div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <nav class="info-nav" aria-label="Pages">
+      <a class="nav-link" href="index.html">Shop</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+  <main class="main">
+    <section class="about-grid">
+      <!-- Contact Info -->
+      <div class="card-soft">
+        <h1 class="page-title">Contact Us</h1>
+        <p class="lead">
+          Have a question about sizing, orders, or availability? We’re here to help.
+          Reach out to us and our team will get back to you as soon as possible.
+        </p>
+
+        <div class="section">
+          <h2 class="section-title">Our details</h2>
+          <p class="lead">
+            <strong>SNEAKR Store</strong><br>
+            Skopje, North Macedonia<br><br>
+            📧 Email: support@sneakr.com<br>
+            📞 Phone: +389 70 123 456<br><br>
+            🕒 Working hours:<br>
+            Mon – Fri: 09:00 – 17:00
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="card-soft">
+        <h2 class="section-title">Send us a message</h2>
+        <p class="lead">
+          Fill out the form below and we’ll get back to you shortly.
+        </p>
+
+        <form onsubmit="event.preventDefault(); alert('Message sent! (demo)');">
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+            <input class="input" type="text" placeholder="Your name" required />
+            <input class="input" type="email" placeholder="Your email" required />
+            <textarea class="input" rows="5" placeholder="Your message" required></textarea>
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </div>
+        </form>
+
+        <p class="fineprint" style="margin-top:10px;">
+          This is a demo form. In a real store, your message would be sent to our support team.
+        </p>
+      </div>
+    </section>
+    <section class="section">
+  <div class="card-soft">
+    <h2 class="section-title">Find us</h2>
+    <p class="lead">Visit our store or pick up your order in Skopje.</p>
+
+   <div class="map-wrap">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4255.892082773701!2d21.347697865428835!3d41.03903382434335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135725007b7e7e1d%3A0x641d638c70ccef25!2sBliss%20-%20Mall%20%26%20Retail%20Park!5e0!3m2!1sen!2smk!4v1771263353222!5m2!1sen!2smk"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    aria-label="Map to SNEAKR store in Bitola">
+  </iframe>
+</div>
+
+
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>© <span id="year"></span> SNEAKR</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+  <a href="index.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="gallery.html">Gallery</a>
+
+ <span style="opacity:.5;">|</span>
+
+<a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+
+<a class="social-icon" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+  <i class="fa-brands fa-tiktok"></i>
+</a>
+
+<a class="social-icon" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+  <i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a class="btn btn-primary" href="https://instagram.com" target="_blank" rel="noopener">
+  Follow us
+</a>
+
+</div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

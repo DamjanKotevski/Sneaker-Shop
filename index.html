@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SNEAKR — Sneaker Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="header">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">SNEAKR</div>
+      <div class="brand-sub">Sneaker Shop</div>
+    </div>
+  </div>
+
+  <!-- Shop / Brand navigation (center) -->
+  <nav class="brand-nav" aria-label="Shop navigation">
+  <a class="nav-link" href="#all" id="navAll">All</a>
+
+  <div class="dropdown">
+    <button class="nav-link dropdown-btn" id="brandsBtn" type="button">
+      Brands ▾
+    </button>
+    <div class="dropdown-menu" id="brandsMenu">
+      <a class="dropdown-item" href="#brand/Nike" data-brand="Nike">Nike</a>
+      <a class="dropdown-item" href="#brand/adidas" data-brand="adidas">adidas</a>
+      <a class="dropdown-item" href="#brand/Jordan" data-brand="Jordan">Jordan</a>
+      <div class="dropdown-divider"></div>
+      <a class="dropdown-item" href="#brand/Other" data-brand="Other">Other</a>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Right side: search + info + cart -->
+  <div class="header-right">
+    <div class="search-wrap">
+      <input id="searchInput" class="input" type="search" placeholder="Search sneakers, brand, color..." />
+      <button id="clearSearch" class="btn btn-ghost" type="button" title="Clear">✕</button>
+    </div>
+
+    <nav class="info-nav" aria-label="Info pages">
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="gallery.html">Gallery</a>
+
+    </nav>
+
+    <button id="cartButton" class="btn btn-primary" type="button">
+      Cart <span id="cartCount" class="pill">0</span>
+    </button>
+  </div>
+</header>
+
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Fresh drops. Clean fits.</h1>
+        <p>Browse sneakers, pick a size, and add to cart. Brand pages: Nike / adidas / Jordan.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">Shop now</a>
+          <button id="randomPick" class="btn btn-ghost" type="button">Random pick</button>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-top">New</div>
+        <div class="badge-big">2026</div>
+        <div class="badge-sub">Collection</div>
+      </div>
+    </section>
+
+    <section class="section">
+  <div class="card-soft">
+    <h2 class="section-title">Sneaker Culture</h2>
+    <p class="lead">
+      Get inspired by real street style and everyday sneaker fits from around the world.
+    </p>
+
+    <div style="position:relative; padding-top:56.25%; margin-top:12px;">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/O-JXUhhIRHU?rel=0"
+        title="Sneaker culture video"
+        style="position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:18px;"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+    <section class="section">
+  <div class="card-soft">
+    <h2 class="section-title">Sneaker Culture</h2>
+    <p class="lead">
+      Get inspired by real street style and everyday sneaker fits from around the world.
+    </p>
+
+  
+
+  </div>
+</section>
+
+    <section class="controls" id="products">
+      <div class="control">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect" class="input"></select>
+      </div>
+
+      <div class="control">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect" class="input"></select>
+      </div>
+
+      <div class="control">
+        <label for="maxPrice">Max price <span id="maxPriceLabel"></span></label>
+        <input id="maxPrice" class="range" type="range" min="50" max="300" step="5" value="300" />
+      </div>
+    </section>
+
+    <section>
+      <div id="status" class="status"></div>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Product Modal -->
+  <div id="modalBackdrop" class="backdrop hidden"></div>
+  <dialog id="productModal" class="modal">
+    <button id="closeModal" class="icon-btn" aria-label="Close">✕</button>
+    <div id="modalContent" class="modal-content"></div>
+  </dialog>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Cart drawer">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">Your Cart</div>
+        <div class="drawer-sub">Items saved automatically</div>
+      </div>
+      <button id="closeCart" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="totals">
+        <div class="row"><span>Subtotal</span><span id="subtotal">€0</span></div>
+        <div class="row"><span>Shipping</span><span id="shipping">€0</span></div>
+        <div class="row total"><span>Total</span><span id="total">€0</span></div>
+      </div>
+      <button id="checkout" class="btn btn-primary btn-block" type="button">Checkout</button>
+      <button id="clearCart" class="btn btn-ghost btn-block" type="button">Clear cart</button>
+      <div class="fineprint">Demo checkout (no payments).</div>
+    </div>
+  </aside>
+
+ <footer class="footer">
+  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+    <div>© <span id="year"></span> SNEAKR </div>
+   <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+  <a href="index.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="gallery.html">Gallery</a>
+
+  <span style="opacity:.5;">|</span>
+
+<a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+
+<a class="social-icon" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+  <i class="fa-brands fa-tiktok"></i>
+</a>
+
+<a class="social-icon" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+  <i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a class="btn btn-primary" href="https://instagram.com" target="_blank" rel="noopener">
+  Follow us
+</a>
+
+</div>
+
+  </div>
+</footer>
+
+
+  <script src="java.js"></script>
+</body>
+</html>
